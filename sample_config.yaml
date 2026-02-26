@@ -1,0 +1,44 @@
+max_parallelism: 4
+
+tasks:
+  - name: hello-world
+    command: echo "Hello, World!"
+    timeout_sec: 10
+    retry_count: 0
+
+  - name: list-files
+    command: ls -la
+    timeout_sec: 10
+    retry_count: 0
+
+  - name: date-check
+    command: date -u
+    timeout_sec: 10
+    retry_count: 0
+
+  - name: env-print
+    command: echo "VAR=$MY_VAR"
+    timeout_sec: 10
+    retry_count: 1
+    env_vars:
+      MY_VAR: fleet-tools
+
+  - name: sleep-task
+    command: sleep 1 && echo "done sleeping"
+    timeout_sec: 30
+    retry_count: 0
+
+  - name: python-version
+    command: python3 --version
+    timeout_sec: 10
+    retry_count: 0
+
+  - name: disk-usage
+    command: df -h / | tail -1
+    timeout_sec: 10
+    retry_count: 0
+
+  - name: retry-demo
+    command: echo "attempt complete"
+    timeout_sec: 15
+    retry_count: 2
